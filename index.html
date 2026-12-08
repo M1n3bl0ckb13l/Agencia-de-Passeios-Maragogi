@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agência de Passeios Maragogi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Cabeçalho fixo com marca, menu e atalho da reserva -->
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a class="marca" href="#inicio">
+        <span class="marca-icone">M</span>
+        <span class="marca-texto">Maragogi
+          <small>Agência de Passeios</small></span>
+      </a>
+      <nav class="menu">
+        <a href="#piscinas">Piscinas</a>
+        <a href="#praias">Praias</a>
+        <a href="#aventura">Aventura</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="botao-reserva" href="#reserva">
+        Minha reserva ({{VAGAS}})</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. Capa com foto, chamada e números -->
+    <section class="capa" id="inicio">
+      <div class="capa-conteudo">
+        <p class="selo"><span class="ponto"></span>
+          Costa dos Corais, Alagoas</p>
+        <h1>Viva o <span class="destaque">Caribe brasileiro</span>
+          em Maragogi</h1>
+        <p class="chamada">Piscinas naturais, praias de água morna e
+          aventuras com guias da região. Escolha seus passeios, veja o
+          total na hora e confirme sua reserva.</p>
+        <div class="capa-botoes">
+          <a class="botao" href="#piscinas">Ver os passeios</a>
+          <a class="botao botao-vidro" href="#reserva">Minha reserva</a>
+        </div>
+        <ul class="numeros">
+          <li><strong>15</strong> passeios</li>
+          <li><strong>5</strong> categorias</li>
+          <li><strong>100%</strong> guias locais</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Categorias de passeios -->
+    <section class="secao categorias" id="categorias">
+      <div class="container">
+        <p class="sobretitulo">Escolha o seu estilo</p>
+        <h2>Categorias de passeios</h2>
+        <ul class="lista-categorias">
+          <li><a class="cat cat-piscinas" href="#piscinas">
+            <strong>Piscinas naturais</strong>
+            Galés, Taocas e Barra Grande</a></li>
+          <li><a class="cat cat-praias" href="#praias">
+            <strong>Praias</strong>
+            Antunes, Ponta de Mangue e buggy</a></li>
+          <li><a class="cat cat-aventura" href="#aventura">
+            <strong>Aventura</strong>
+            Trilha, tirolesa e caiaque</a></li>
+          <li><a class="cat cat-aquaticos" href="#aquaticos">
+            <strong>Esportes aquáticos</strong>
+            Snorkel, mergulho e SUP</a></li>
+          <li><a class="cat cat-sabores" href="#sabores">
+            <strong>Cultura e sabores</strong>
+            Artesanato, almoço e história</a></li>
+        </ul>
+        <p class="dica"><strong>Dica da casa:</strong> os passeios às
+          piscinas naturais saem na maré baixa. O horário exato é
+          combinado na confirmação.</p>
+      </div>
+    </section>
+
+    <!-- 4 a 12. Este formulário envia a reserva ao Python -->
+    <form method="post" action="/#reserva" novalidate>
+
+      <!-- Categoria: Piscinas naturais -->
+      <section class="secao categoria piscinas" id="piscinas">
+        <div class="container">
+          <p class="sobretitulo">Piscinas naturais</p>
+          <h2>Mergulhe no mar mais azul de Alagoas</h2>
+          <div class="grade-passeios">
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/catamara.jpg" alt="Catamarã no mar">
+                <span class="etiqueta">Mais vendido</span>
+                <p class="preco">{{PRECO_CATAMARA}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Catamarã às Galés</h3>
+                <p class="descricao">As piscinas naturais mais famosas
+                  de Maragogi, com peixinhos coloridos e água
+                  cristalina.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_catamara"
+                    value="{{QTD_CATAMARA}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/lancha.jpg" alt="Lancha no mar">
+                <span class="etiqueta">Rápido</span>
+                <p class="preco">{{PRECO_LANCHA}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Lancha às Taocas</h3>
+                <p class="descricao">Piscina natural menor e mais
+                  tranquila, com saída da orla central.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_lancha"
+                    value="{{QTD_LANCHA}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/jangada.jpg" alt="Jangada na areia">
+                <span class="etiqueta">Para famílias</span>
+                <p class="preco">{{PRECO_JANGADA}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Jangada em Barra Grande</h3>
+                <p class="descricao">Piscinas rasinhas, boas para
+                  crianças, com parada no Caminho de Moisés.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_jangada"
+                    value="{{QTD_JANGADA}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categoria: Praias -->
+      <section class="secao categoria praias" id="praias">
+        <div class="container">
+          <p class="sobretitulo">Praias</p>
+          <h2>Areia branca, coqueiros e mar calmo</h2>
+          <div class="grade-passeios">
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/ilha.jpg" alt="Praia com coqueiros">
+                <span class="etiqueta">Imperdível</span>
+                <p class="preco">{{PRECO_ILHA}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Praia de Antunes</h3>
+                <p class="descricao">Água morna e cristalina, coqueiros
+                  e um mar tão calmo que parece uma lagoa.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_ilha"
+                    value="{{QTD_ILHA}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/praia.jpg" alt="Guarda-sol de palha">
+                <span class="etiqueta">Relax</span>
+                <p class="preco">{{PRECO_PRAIA}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Ponta de Mangue</h3>
+                <p class="descricao">Praia tranquila no norte da cidade,
+                  com barracas pé na areia.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_praia"
+                    value="{{QTD_PRAIA}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/buggy.jpg" alt="Buggy na praia">
+                <span class="etiqueta">Emoção</span>
+                <p class="preco">{{PRECO_BUGGY}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Buggy pelo litoral</h3>
+                <p class="descricao">Roteiro pelas praias do norte, com
+                  paradas para banho e fotos.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_buggy"
+                    value="{{QTD_BUGGY}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categoria: Aventura -->
+      <section class="secao categoria aventura" id="aventura">
+        <div class="container">
+          <p class="sobretitulo">Aventura</p>
+          <h2>Adrenalina no meio da natureza</h2>
+          <div class="grade-passeios">
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/trilha.jpg" alt="Trilha na mata">
+                <span class="etiqueta">Ecológico</span>
+                <p class="preco">{{PRECO_TRILHA}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Trilha na Mata Atlântica</h3>
+                <p class="descricao">Caminhada leve com guia, observando
+                  plantas e aves da região. Duas horas.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_trilha"
+                    value="{{QTD_TRILHA}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/tirolesa.jpg" alt="Pessoa na tirolesa">
+                <span class="etiqueta">Radical</span>
+                <p class="preco">{{PRECO_TIROLESA}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Tirolesa na Mata</h3>
+                <p class="descricao">Descida entre as árvores com
+                  instrutor e equipamento de segurança incluso.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_tirolesa"
+                    value="{{QTD_TIROLESA}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/caiaque.jpg" alt="Caiaque no rio">
+                <span class="etiqueta">Pôr do sol</span>
+                <p class="preco">{{PRECO_CAIAQUE}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Caiaque no rio</h3>
+                <p class="descricao">Remada guiada pelo rio até o
+                  encontro com o mar, no fim da tarde.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_caiaque"
+                    value="{{QTD_CAIAQUE}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categoria: Esportes aquáticos -->
+      <section class="secao categoria aquaticos" id="aquaticos">
+        <div class="container">
+          <p class="sobretitulo">Esportes aquáticos</p>
+          <h2>Veja os corais de pertinho</h2>
+          <div class="grade-passeios">
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/snorkel.jpg" alt="Snorkel nos corais">
+                <span class="etiqueta">Equipamento incluso</span>
+                <p class="preco">{{PRECO_SNORKEL}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Snorkel nas Galés</h3>
+                <p class="descricao">Máscara, snorkel e colete para
+                  nadar entre os peixes nas piscinas naturais.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_snorkel"
+                    value="{{QTD_SNORKEL}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/mergulho.jpg" alt="Mergulho nos corais">
+                <span class="etiqueta">Com instrutor</span>
+                <p class="preco">{{PRECO_MERGULHO}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Mergulho de batismo</h3>
+                <p class="descricao">Primeiro mergulho com cilindro,
+                  sempre com um instrutor ao seu lado.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_mergulho"
+                    value="{{QTD_MERGULHO}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/sup.jpg" alt="Stand up paddle">
+                <span class="etiqueta">Iniciantes</span>
+                <p class="preco">{{PRECO_SUP}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Stand Up Paddle</h3>
+                <p class="descricao">Aula rápida e prancha para remar no
+                  mar calmo de Barra Grande.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_sup"
+                    value="{{QTD_SUP}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categoria: Cultura e sabores -->
+      <section class="secao categoria sabores" id="sabores">
+        <div class="container">
+          <p class="sobretitulo">Cultura e sabores</p>
+          <h2>O jeito alagoano de receber</h2>
+          <div class="grade-passeios">
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/artesanato.jpg" alt="Artesanato">
+                <span class="etiqueta">Feito à mão</span>
+                <p class="preco">{{PRECO_ARTESANATO}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Feira de artesanato</h3>
+                <p class="descricao">Rendas, peças de palha e lembranças
+                  feitas por artesãs da região.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_artesanato"
+                    value="{{QTD_ARTESANATO}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/almoco.jpg" alt="Peixe grelhado">
+                <span class="etiqueta">Sabor local</span>
+                <p class="preco">{{PRECO_ALMOCO}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Almoço pé na areia</h3>
+                <p class="descricao">Peixe grelhado, arroz, pirão e
+                  salada com vista para o mar.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_almoco"
+                    value="{{QTD_ALMOCO}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+            <article class="passeio">
+              <div class="passeio-foto">
+                <img src="imagens/centro.jpg" alt="Igrejas coloniais">
+                <span class="etiqueta">História</span>
+                <p class="preco">{{PRECO_CENTRO}}</p>
+              </div>
+              <div class="passeio-corpo">
+                <h3>Roteiro histórico</h3>
+                <p class="descricao">Igrejas e casarões coloniais, com
+                  guia contando as histórias do lugar.</p>
+                <label>Pessoas
+                  <input type="number" name="qtd_centro"
+                    value="{{QTD_CENTRO}}" min="0" max="20">
+                </label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. Dados do cliente, resumo e confirmação -->
+      <section class="reserva" id="reserva">
+        <div class="container">
+          <p class="sobretitulo">Quase lá</p>
+          <h2>Minha reserva</h2>
+          <div class="area-reserva">
+            <div class="cartao cliente">
+              <h3>Seus dados</h3>
+              <label>Seu nome
+                <input type="text" name="nome" value="{{NOME}}"
+                  maxlength="40" placeholder="Ex.: Ana Souza">
+              </label>
+              <fieldset class="opcoes">
+                <legend>Como você prefere ir?</legend>
+                <label class="opcao">
+                  <input type="radio" name="transporte"
+                    value="hotel" {{MARCAR_HOTEL}}>
+                  Busca no hotel
+                </label>
+                <label class="opcao">
+                  <input type="radio" name="transporte"
+                    value="orla" {{MARCAR_ORLA}}>
+                  Encontro na orla
+                </label>
+              </fieldset>
+              <button type="submit" name="acao" value="calcular"
+                class="botao botao-claro">Atualizar resumo</button>
+              <button type="submit" name="acao" value="confirmar"
+                class="botao">Confirmar reserva simulada</button>
+              <a class="link-novo" href="/">Começar uma nova reserva</a>
+            </div>
+            <div class="cartao resumo">
+              <h3>Resumo da reserva</h3>
+              {{MENSAGENS}}
+              {{RESUMO}}
+            </div>
+          </div>
+          {{CONFIRMACAO}}
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <!-- 14. Rodapé com informações da agência -->
+  <footer class="rodape" id="contato">
+    <div class="rodape-conteudo">
+      <div>
+        <p class="marca-rodape">Maragogi
+          <span>Agência de Passeios</span></p>
+        <p>Passeios com guias da região pela Costa dos Corais.</p>
+      </div>
+      <div>
+        <h4>Endereço</h4>
+        <p>Avenida Beira-Mar, 300, Maragogi (AL)</p>
+        <p>Telefone: (00) 0000-0000</p>
+      </div>
+      <div>
+        <h4>Horário</h4>
+        <p>Todos os dias, das 7h às 18h</p>
+        <p>Saídas conforme a tábua de marés</p>
+      </div>
+    </div>
+    <p class="aviso">Agência fictícia criada para uma atividade escolar.
+      Preços ilustrativos. Fotos: Pexels.</p>
+  </footer>
+
+</body>
+</html>
